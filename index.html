@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta & SEO Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House 4 You Realty – Rental Flats in Ahmedabad</title>
+  <meta name="description" content="Find rental flats, apartments & PGs in Ahmedabad (Memnagar, Thaltej) fast, honest & with no brokerage games. 4.9★ rated real estate consultancy for newcomers." />
+  <meta name="keywords" content="House 4 You Realty, Rental Flats Ahmedabad, Flats in Memnagar, Rent in Thaltej, PG in Ahmedabad" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter for corporate real estate aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-building-user"></i>
+        </div>
+        <div>
+          House <span class="highlight">4 You</span> Realty
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#properties" class="nav-link">Flats & PGs</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#areas" class="nav-link">Areas</a></li>
+        <li><a href="#why-us" class="nav-link">Why Us</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tel:+919898081848" class="btn btn-outline nav-call-btn">
+          <i class="fa-solid fa-phone"></i>
+          <span>+91 98980 81848</span>
+        </a>
+        <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#hero" onclick="toggleMenu()">Home</a>
+    <a href="#properties" onclick="toggleMenu()">Browse Flats & PGs</a>
+    <a href="#services" onclick="toggleMenu()">Our Services</a>
+    <a href="#areas" onclick="toggleMenu()">Areas We Serve</a>
+    <a href="#why-us" onclick="toggleMenu()">Why Choose Us</a>
+    <a href="#testimonials" onclick="toggleMenu()">Customer Reviews</a>
+    <a href="#contact" onclick="toggleMenu()">Contact & Map</a>
+  </div>
+
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge-wrap">
+          <span class="badge badge-navy"><i class="fa-solid fa-shield-halved"></i> 100% Verified Rentals</span>
+          <span class="badge badge-gold"><i class="fa-solid fa-star"></i> 4.9★ Google Rating</span>
+        </div>
+
+        <h1 class="hero-title">
+          Find your next home in Ahmedabad — <span class="highlight-navy">fast, honest,</span> <span class="highlight-blue">no brokerage games.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Helping newcomers, students, and corporate movers find verified rental apartments, 1/2/3 BHK flats, and PGs in Memnagar, Thaltej, and SG Highway fast.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I%20am%20looking%20for%20a%20rental%20flat%20in%20Ahmedabad." target="_blank" class="btn btn-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+          <a href="tel:+919898081848" class="btn btn-primary">
+            <i class="fa-solid fa-phone"></i> Call (+91 98980 81848)
+          </a>
+        </div>
+
+        <!-- Quick Filter Widget -->
+        <div class="hero-search-card">
+          <div class="hero-search-title">
+            <i class="fa-solid fa-sliders"></i> Property Search Filter
+          </div>
+          <div class="search-inputs-grid">
+            <div class="custom-select-group">
+              <label for="searchType">Type</label>
+              <select id="searchType" class="custom-select" onchange="filterPropertiesFromHero()">
+                <option value="all">All Options</option>
+                <option value="1bhk">1 BHK Flat</option>
+                <option value="2bhk">2 BHK Flat</option>
+                <option value="3bhk">3 BHK Flat</option>
+                <option value="pg">PG & Shared</option>
+              </select>
+            </div>
+            
+            <div class="custom-select-group">
+              <label for="searchArea">Locality</label>
+              <select id="searchArea" class="custom-select" onchange="filterPropertiesFromHero()">
+                <option value="all">Any Location</option>
+                <option value="memnagar">Memnagar</option>
+                <option value="thaltej">Thaltej</option>
+                <option value="bodakdev">Bodakdev / SG Highway</option>
+              </select>
+            </div>
+
+            <div class="custom-select-group">
+              <label style="opacity: 0;">Action</label>
+              <a href="#properties" onclick="filterPropertiesFromHero()" class="btn btn-outline" style="width: 100%; padding: 0.75rem;">
+                <i class="fa-solid fa-magnifying-glass"></i> Search Properties
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual -->
+      <div class="hero-image-wrap">
+        <img src="assets/hero_flat.png" alt="Modern Apartment Interior in Ahmedabad" />
+        <div class="hero-floating-card">
+          <div class="floating-card-info">
+            <h4>⚡ Move-In Ready 2 BHK</h4>
+            <p><i class="fa-solid fa-location-dot" style="color: var(--accent-blue);"></i> Memnagar, Ahmedabad</p>
+          </div>
+          <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I'm%20interested%20in%20the%202BHK%20in%20Memnagar." target="_blank" class="btn btn-whatsapp" style="padding: 0.5rem 0.9rem; font-size: 0.85rem;">
+            Inquire
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       TRUST BAR
+       ========================================================================== -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-grid">
+        
+        <div class="trust-card">
+          <div class="trust-icon">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="trust-info">
+            <h3>4.9 / 5.0</h3>
+            <p>362 Verified Reviews</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="trust-info">
+            <h3>500+ Movers</h3>
+            <p>Trusted by Newcomers</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <i class="fa-solid fa-shield-check"></i>
+          </div>
+          <div class="trust-info">
+            <h3>100% Verified</h3>
+            <p>No Fake Photos or Ads</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div class="trust-info">
+            <h3>24-48 Hours</h3>
+            <p>Fast Move-in Support</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       PROPERTY SHOWCASE
+       ========================================================================== -->
+  <section class="properties-section" id="properties">
+    <div class="container">
+      
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Rental Listings</span>
+        <h2 class="section-title">Verified Rental Apartments & PGs</h2>
+        <p class="section-desc">Handpicked properties with direct owner interaction and transparent terms.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="all">All Listings</button>
+        <button class="tab-btn" data-filter="1bhk">1 BHK Flats</button>
+        <button class="tab-btn" data-filter="2bhk">2 BHK Flats</button>
+        <button class="tab-btn" data-filter="3bhk">3 BHK Flats</button>
+        <button class="tab-btn" data-filter="pg">PG & Shared</button>
+      </div>
+
+      <!-- Property Grid -->
+      <div class="property-grid" id="propertyGrid">
+
+        <!-- Card 1 -->
+        <div class="property-card" data-category="2bhk" data-location="memnagar">
+          <div class="property-thumb">
+            <img src="assets/property_2bhk.png" alt="2 BHK Apartment Memnagar" />
+            <span class="badge badge-navy property-tag"><i class="fa-solid fa-bolt"></i> Popular</span>
+            <div class="property-price-tag">₹22,000 / mo</div>
+          </div>
+          <div class="property-body">
+            <div class="property-location"><i class="fa-solid fa-location-dot"></i> Near A-One School, Memnagar</div>
+            <h3 class="property-title">Fully Furnished 2 BHK Flat</h3>
+            <div class="property-features">
+              <span class="property-feature-item"><i class="fa-solid fa-couch"></i> Furnished</span>
+              <span class="property-feature-item"><i class="fa-solid fa-snowflake"></i> 2 ACs</span>
+              <span class="property-feature-item"><i class="fa-solid fa-wifi"></i> WiFi</span>
+              <span class="property-feature-item"><i class="fa-solid fa-square-parking"></i> Parking</span>
+            </div>
+            <div class="property-footer">
+              <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I'm%20interested%20in%20the%20Furnished%202BHK%20in%20Memnagar%20(₹22,000/mo)." target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Inquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="property-card" data-category="1bhk" data-location="thaltej">
+          <div class="property-thumb">
+            <img src="assets/property_1bhk.png" alt="1 BHK Flat Thaltej" />
+            <span class="badge badge-blue property-tag"><i class="fa-solid fa-fire"></i> New Listing</span>
+            <div class="property-price-tag">₹16,500 / mo</div>
+          </div>
+          <div class="property-body">
+            <div class="property-location"><i class="fa-solid fa-location-dot"></i> Near SG Highway, Thaltej</div>
+            <h3 class="property-title">Compact Modern 1 BHK Apartment</h3>
+            <div class="property-features">
+              <span class="property-feature-item"><i class="fa-solid fa-couch"></i> Semi-Furnished</span>
+              <span class="property-feature-item"><i class="fa-solid fa-shield"></i> Gated Security</span>
+              <span class="property-feature-item"><i class="fa-solid fa-elevator"></i> Elevator</span>
+              <span class="property-feature-item"><i class="fa-solid fa-sun"></i> Balcony View</span>
+            </div>
+            <div class="property-footer">
+              <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I'm%20interested%20in%20the%201BHK%20in%20Thaltej%20(₹16,500/mo)." target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Inquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="property-card" data-category="3bhk" data-location="bodakdev">
+          <div class="property-thumb">
+            <img src="assets/hero_flat.png" alt="3 BHK Flat Bodakdev" />
+            <span class="badge badge-gold property-tag"><i class="fa-solid fa-crown"></i> Premium</span>
+            <div class="property-price-tag">₹38,000 / mo</div>
+          </div>
+          <div class="property-body">
+            <div class="property-location"><i class="fa-solid fa-location-dot"></i> Sindhu Bhavan Road, Bodakdev</div>
+            <h3 class="property-title">Spacious 3 BHK Family Apartment</h3>
+            <div class="property-features">
+              <span class="property-feature-item"><i class="fa-solid fa-couch"></i> Fully Furnished</span>
+              <span class="property-feature-item"><i class="fa-solid fa-building"></i> High Floor</span>
+              <span class="property-feature-item"><i class="fa-solid fa-car"></i> Reserved Parking</span>
+            </div>
+            <div class="property-footer">
+              <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I'm%20interested%20in%20the%20Luxury%203BHK%20in%20Bodakdev%20(₹38,000/mo)." target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Inquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="property-card" data-category="pg" data-location="memnagar">
+          <div class="property-thumb">
+            <img src="assets/property_1bhk.png" alt="Executive PG Memnagar" />
+            <span class="badge badge-navy property-tag"><i class="fa-solid fa-user-graduate"></i> Student Friendly</span>
+            <div class="property-price-tag">₹8,500 / mo</div>
+          </div>
+          <div class="property-body">
+            <div class="property-location"><i class="fa-solid fa-location-dot"></i> Memnagar (Near Commerce Colleges)</div>
+            <h3 class="property-title">AC Executive Co-Living & PG</h3>
+            <div class="property-features">
+              <span class="property-feature-item"><i class="fa-solid fa-utensils"></i> Meals Included</span>
+              <span class="property-feature-item"><i class="fa-solid fa-snowflake"></i> AC Rooms</span>
+              <span class="property-feature-item"><i class="fa-solid fa-wifi"></i> WiFi</span>
+            </div>
+            <div class="property-footer">
+              <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I'm%20interested%20in%20the%20Executive%20PG%20in%20Memnagar%20(₹8,500/mo)." target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Inquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="property-card" data-category="2bhk" data-location="thaltej">
+          <div class="property-thumb">
+            <img src="assets/property_2bhk.png" alt="2 BHK Flat Thaltej" />
+            <span class="badge badge-blue property-tag"><i class="fa-solid fa-check"></i> Ready Move-in</span>
+            <div class="property-price-tag">₹24,000 / mo</div>
+          </div>
+          <div class="property-body">
+            <div class="property-location"><i class="fa-solid fa-location-dot"></i> Thaltej Lake Road</div>
+            <h3 class="property-title">Modern Semi-Furnished 2 BHK</h3>
+            <div class="property-features">
+              <span class="property-feature-item"><i class="fa-solid fa-kitchen-set"></i> Modular Kitchen</span>
+              <span class="property-feature-item"><i class="fa-solid fa-shirt"></i> Wardrobes</span>
+              <span class="property-feature-item"><i class="fa-solid fa-shield"></i> Security</span>
+            </div>
+            <div class="property-footer">
+              <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I'm%20interested%20in%20the%202BHK%20in%20Thaltej%20Lake%20Road%20(₹24,000/mo)." target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Inquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="property-card" data-category="1bhk" data-location="memnagar">
+          <div class="property-thumb">
+            <img src="assets/hero_flat.png" alt="1 BHK Flat Memnagar" />
+            <span class="badge badge-gold property-tag"><i class="fa-solid fa-wallet"></i> Budget Option</span>
+            <div class="property-price-tag">₹14,000 / mo</div>
+          </div>
+          <div class="property-body">
+            <div class="property-location"><i class="fa-solid fa-location-dot"></i> Vivekanand Marg, Memnagar</div>
+            <h3 class="property-title">Cozy 1 BHK for Professionals</h3>
+            <div class="property-features">
+              <span class="property-feature-item"><i class="fa-solid fa-bed"></i> Bed & Closet</span>
+              <span class="property-feature-item"><i class="fa-solid fa-snowflake"></i> AC Installed</span>
+              <span class="property-feature-item"><i class="fa-solid fa-bus"></i> Transit Access</span>
+            </div>
+            <div class="property-footer">
+              <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I'm%20interested%20in%20the%201BHK%20in%20Vivekanand%20Marg%20(₹14,000/mo)." target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Inquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       SERVICES SECTION
+       ========================================================================== -->
+  <section class="services-section" id="services">
+    <div class="container">
+      
+      <div class="section-title-wrap">
+        <span class="section-subtitle">What We Offer</span>
+        <h2 class="section-title">Rental Consultancy Services</h2>
+        <p class="section-desc">Tailored rental assistance for newcomers, professionals, and corporate movers.</p>
+      </div>
+
+      <div class="services-grid">
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <h3>Rental Flats & Apartments</h3>
+          <p>Fully-furnished, semi-furnished, or unfurnished 1, 2 & 3 BHK flats matched to your budget and preferred locality.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-bed"></i>
+          </div>
+          <h3>PG & Shared Rooms</h3>
+          <p>Hassle-free, budget PGs and co-living spaces for students and job movers near major colleges and corporate parks.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-file-contract"></i>
+          </div>
+          <h3>Relocation Support</h3>
+          <p>End-to-end guidance including rental agreement registration, utility setup support, and neighborhood onboarding.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h3>Physical Verification</h3>
+          <p>100% physically inspected properties with genuine photos, real rental rates, and transparent owner terms.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       AREAS WE SERVE
+       ========================================================================== -->
+  <section class="areas-section" id="areas">
+    <div class="container">
+      
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Prime Locations</span>
+        <h2 class="section-title">Key Localities in Ahmedabad</h2>
+        <p class="section-desc">Deep rental market expertise in Ahmedabad's top residential hubs.</p>
+      </div>
+
+      <div class="areas-grid">
+        
+        <div class="area-card">
+          <div class="area-header">
+            <h3>Memnagar</h3>
+            <span class="area-stats">⚡ HQ Base</span>
+          </div>
+          <p class="area-desc">Near Swami Vivekanand Marg & A-One School. Excellent transit connectivity, student hubs, and active markets.</p>
+          <div class="area-tags">
+            <span class="area-tag">Near Colleges</span>
+            <span class="area-tag">Family Friendly</span>
+            <span class="area-tag">Transit Hub</span>
+          </div>
+        </div>
+
+        <div class="area-card">
+          <div class="area-header">
+            <h3>Thaltej & SG Highway</h3>
+            <span class="area-stats">🏢 Corporate Hub</span>
+          </div>
+          <p class="area-desc">Ideal for corporate employees working on SG Highway and Sindhu Bhavan Road. Modern highrises with top amenities.</p>
+          <div class="area-tags">
+            <span class="area-tag">IT Parks</span>
+            <span class="area-tag">Modern Societies</span>
+            <span class="area-tag">Metro Link</span>
+          </div>
+        </div>
+
+        <div class="area-card">
+          <div class="area-header">
+            <h3>Bodakdev & Vastrapur</h3>
+            <span class="area-stats">🔑 Top Choice</span>
+          </div>
+          <p class="area-desc">Extending our fast rental consultancy to Bodakdev, Vastrapur, Navrangpura, and satellite residential clusters.</p>
+          <div class="area-tags">
+            <span class="area-tag">IIMA Proximity</span>
+            <span class="area-tag">Vastrapur Lake</span>
+            <span class="area-tag">Flexible Leases</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       WHY CHOOSE US
+       ========================================================================== -->
+  <section class="why-section" id="why-us">
+    <div class="container">
+      <div class="why-grid">
+        
+        <div class="why-content">
+          <span class="section-subtitle">The House 4 You Standard</span>
+          <h2>Why Tenants & Newcomers Trust Us</h2>
+          <p>We eliminated traditional real estate friction to build a responsive, straightforward rental consultancy in Ahmedabad.</p>
+
+          <div class="why-list">
+            
+            <div class="why-item">
+              <div class="why-item-icon">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="why-item-text">
+                <h4>Instant WhatsApp Communication</h4>
+                <p>We respond on WhatsApp within minutes and line up site visits without delay.</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <div class="why-item-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <div class="why-item-text">
+                <h4>Transparent Pricing & Deposit Terms</h4>
+                <p>Full clarity on rent, maintenance, and deposit upfront. Zero surprise charges.</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <div class="why-item-icon">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+              <div class="why-item-text">
+                <h4>Newcomer-Friendly Environment</h4>
+                <p>Whether you're a single job mover or student group, we connect you with welcoming owners.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="why-visual-card">
+          <div class="why-stat-box">
+            <h3>362+</h3>
+            <p style="font-weight: 700; color: #FFFFFF;">5-Star Verified Google Reviews</p>
+            <p style="font-size: 0.9rem; color: #94A3B8;">Rated 4.9★ by tenants settled across Ahmedabad.</p>
+          </div>
+
+          <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+              <i class="fa-solid fa-circle-check" style="color: var(--accent-gold); font-size: 1.2rem;"></i>
+              <strong style="color: #FFFFFF;">Fast 24-48 HR Move-in</strong>
+            </div>
+            <p style="font-size: 0.88rem; color: #94A3B8;">Complete lease documentation and key handovers in under 48 hours.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       TESTIMONIALS
+       ========================================================================== -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Real Reviews</span>
+        <h2 class="section-title">Verified Customer Experiences</h2>
+        <p class="section-desc">Trusted by over 360+ newcomers settled in Memnagar and Thaltej.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "Relocated from Delhi for my IT job on SG Highway. Finding a 2 BHK in Thaltej without brokerage hassle seemed tough until I messaged House 4 You Realty on WhatsApp. Finalized key handover in 24 hours!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AS</div>
+            <div class="author-info">
+              <h4>Ankit Sharma</h4>
+              <p>Software Engineer, Thaltej</p>
+            </div>
+            <span class="google-verified-badge"><i class="fa-brands fa-google"></i> Verified</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "As a college student in Memnagar, finding a decent flat without absurd rules was frustrating. House 4 You team listened to our requirements and got us a clean 1BHK near Vivekanand Marg."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PP</div>
+            <div class="author-info">
+              <h4>Priya Patel</h4>
+              <p>Student, Memnagar</p>
+            </div>
+            <span class="google-verified-badge"><i class="fa-brands fa-google"></i> Verified</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "Super responsive team! They only showed genuine, verified options fitting my budget near Drive-In Road. Highly recommended for corporate movers in Ahmedabad."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RV</div>
+            <div class="author-info">
+              <h4>Rahul Verma</h4>
+              <p>Corporate Manager, Bodakdev</p>
+            </div>
+            <span class="google-verified-badge"><i class="fa-brands fa-google"></i> Verified</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       CONTACT & LOCATION
+       ========================================================================== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Get In Touch</span>
+        <h2 class="section-title">Visit Office or Connect Instantly</h2>
+        <p class="section-desc">Drop by our Memnagar office or send your rental requirement on WhatsApp.</p>
+      </div>
+
+      <div class="contact-grid">
+        
+        <div>
+          <div class="contact-info-list">
+            
+            <div class="contact-info-item">
+              <div class="contact-info-icon">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div class="contact-info-text">
+                <h4>Call / WhatsApp</h4>
+                <p><a href="tel:+919898081848">+91 98980 81848</a></p>
+                <p style="font-size: 0.82rem; color: var(--accent-blue); font-weight: 600;">⚡ Response time under 15 mins</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="contact-info-text">
+                <h4>Office Location</h4>
+                <p>5 Navniddhi Complex, Swami Vivekanand Marg, near A-One School, Memnagar, Ahmedabad, Gujarat 380052</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div class="contact-info-text">
+                <h4>Instagram Handle</h4>
+                <p><a href="https://instagram.com/house.4you" target="_blank">@house.4you</a></p>
+                <p style="font-size: 0.82rem; color: var(--text-muted);">Follow for daily video walkthroughs</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Maps Embed -->
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.246417743542!2d72.53234907530495!3d23.05139997915303!2m3!1f0!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84af16b2512f%3A0x63cf5f8490a618d3!2sMemnagar%2C%20Ahmedabad%2C%20Gujarat%20380052!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="House 4 You Realty Memnagar Location Map">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- WhatsApp Form -->
+        <div class="contact-form-card">
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Send Rental Inquiry</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Fill out this form to receive curated property options directly on WhatsApp.</p>
+
+          <form id="inquiryForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <label for="formName">Full Name *</label>
+              <input type="text" id="formName" class="form-control" placeholder="e.g. Rahul Sharma" required />
+            </div>
+
+            <div class="form-group">
+              <label for="formPhone">Phone Number *</label>
+              <input type="tel" id="formPhone" class="form-control" placeholder="e.g. 98980 81848" required />
+            </div>
+
+            <div class="form-group">
+              <label for="formRequirement">Property Type Needed</label>
+              <select id="formRequirement" class="form-control">
+                <option value="1 BHK Flat">1 BHK Rental Flat</option>
+                <option value="2 BHK Flat" selected>2 BHK Rental Flat</option>
+                <option value="3 BHK Flat">3 BHK Rental Flat</option>
+                <option value="PG / Shared Room">PG / Shared Room</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="formLocality">Preferred Area</label>
+              <select id="formLocality" class="form-control">
+                <option value="Memnagar">Memnagar</option>
+                <option value="Thaltej">Thaltej / SG Highway</option>
+                <option value="Bodakdev / Vastrapur">Bodakdev / Vastrapur</option>
+                <option value="Any Area in Ahmedabad">Any Locality in Ahmedabad</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="formMessage">Budget or Specific Requirements</label>
+              <textarea id="formMessage" class="form-control" placeholder="e.g. Looking for furnished 2BHK around ₹22k, move-in next week."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%; padding: 0.9rem;">
+              <i class="fa-brands fa-whatsapp"></i> Send Inquiry via WhatsApp
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="#" class="brand-logo" style="color: #FFFFFF;">
+            <div class="logo-icon">
+              <i class="fa-solid fa-building-user"></i>
+            </div>
+            <div>
+              House <span class="highlight">4 You</span> Realty
+            </div>
+          </a>
+          <p>
+            Rental consultancy in Ahmedabad. Dedicated to helping students, corporate movers, and families find verified rental flats fast with zero brokerage drama.
+          </p>
+          <div class="social-links">
+            <a href="https://instagram.com/house.4you" target="_blank" class="social-icon" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/919898081848" target="_blank" class="social-icon" aria-label="WhatsApp">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="tel:+919898081848" class="social-icon" aria-label="Phone">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#properties">Rental Listings</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#areas">Memnagar & Thaltej</a></li>
+            <li><a href="#why-us">Why Choose Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Office Contact</h4>
+          <ul class="footer-links" style="gap: 0.6rem;">
+            <li style="color: #94A3B8; font-size: 0.88rem;">
+              <i class="fa-solid fa-location-dot" style="color: var(--accent-gold);"></i> 5 Navniddhi Complex, Memnagar, Ahmedabad
+            </li>
+            <li>
+              <a href="tel:+919898081848"><i class="fa-solid fa-phone" style="color: var(--accent-blue);"></i> +91 98980 81848</a>
+            </li>
+            <li>
+              <a href="https://instagram.com/house.4you" target="_blank"><i class="fa-brands fa-instagram" style="color: #E1306C;"></i> @house.4you</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear"></span> House 4 You Realty. All Rights Reserved. Rental consultancy in Ahmedabad.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Floating Action Bar for Mobile -->
+  <div class="mobile-float-bar">
+    <a href="tel:+919898081848" class="btn btn-primary">
+      <i class="fa-solid fa-phone"></i> Call Now
+    </a>
+    <a href="https://wa.me/919898081848?text=Hi%20House%204%20You%20Realty,%20I'm%20looking%20for%20a%20rental%20flat%20in%20Ahmedabad." target="_blank" class="btn btn-whatsapp">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-msg" id="toastMsg">
+    <i class="fa-solid fa-circle-check"></i> Redirecting to WhatsApp...
+  </div>
+
+  <!-- External Script -->
+  <script src="script.js"></script>
+</body>
+</html>
